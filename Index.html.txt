@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>House of Muse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blush: #f7e0e8;
+      --rose: #e8a0b4;
+      --deep-rose: #c9607a;
+      --mauve: #b5607a;
+      --cream: #fdf6f0;
+      --charcoal: #2a2020;
+      --muted: #9e7a84;
+      --white: #ffffff;
+      --shadow: rgba(180, 90, 110, 0.12);
+    }
+
+```
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 5%;
+  background: rgba(253,246,240,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(232,160,180,0.25);
+}
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 400; letter-spacing: 0.15em;
+  color: var(--mauve); text-decoration: none;
+}
+.logo span { font-style: italic; color: var(--deep-rose); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--charcoal); text-decoration: none; transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--deep-rose); }
+.cart-btn {
+  display: flex; align-items: center; gap: 0.4rem;
+  background: var(--deep-rose); color: white;
+  border: none; cursor: pointer; padding: 0.55rem 1.1rem;
+  font-family: 'Jost', sans-serif; font-size: 0.78rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  border-radius: 2rem; transition: background 0.3s;
+}
+.cart-btn:hover { background: var(--mauve); }
+.cart-count {
+  background: white; color: var(--deep-rose);
+  border-radius: 50%; width: 1.3rem; height: 1.3rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 500;
+}
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--charcoal); transition: 0.3s; }
+
+/* ── HERO ── */
+#home {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 7rem 5% 4rem;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 75% 50%, #f5ccd8 0%, transparent 70%),
+              radial-gradient(ellipse 50% 60% at 10% 80%, #fde0ec 0%, transparent 60%);
+}
+.hero-content { position: relative; max-width: 560px; animation: fadeUp 0.9s ease both; }
+.hero-tag {
+  display: inline-block; font-size: 0.72rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--muted);
+  border: 1px solid var(--rose); border-radius: 2rem;
+  padding: 0.3rem 1rem; margin-bottom: 1.5rem;
+}
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.2rem, 7vw, 5.5rem);
+  font-weight: 300; line-height: 1.05;
+  color: var(--charcoal); margin-bottom: 1.2rem;
+}
+h1 em { font-style: italic; color: var(--deep-rose); }
+.hero-sub {
+  font-size: 1rem; font-weight: 300; color: var(--muted);
+  line-height: 1.7; margin-bottom: 2.2rem; max-width: 420px;
+}
+.btn-primary {
+  display: inline-block; background: var(--deep-rose); color: white;
+  padding: 0.85rem 2.2rem; border-radius: 3rem;
+  font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; transition: background 0.3s, transform 0.2s;
+}
+.btn-primary:hover { background: var(--mauve); transform: translateY(-2px); }
+.btn-outline {
+  display: inline-block; border: 1px solid var(--deep-rose); color: var(--deep-rose);
+  padding: 0.85rem 2.2rem; border-radius: 3rem; margin-left: 1rem;
+  font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+  text-decoration: none; transition: all 0.3s;
+}
+.btn-outline:hover { background: var(--deep-rose); color: white; }
+.hero-float {
+  position: absolute; right: 5%; bottom: 12%;
+  display: flex; gap: 1rem;
+}
+.float-card {
+  background: white; border-radius: 1.2rem;
+  padding: 1rem 1.4rem; box-shadow: 0 8px 32px var(--shadow);
+  text-align: center; animation: float 4s ease-in-out infinite;
+}
+.float-card:nth-child(2) { animation-delay: 1.2s; margin-top: 2rem; }
+.float-card p { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.3rem; }
+.float-card .num { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--deep-rose); }
+
+/* ── CATEGORIES ── */
+#categories {
+  padding: 6rem 5%;
+  text-align: center;
+}
+.section-label {
+  font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 300;
+  color: var(--charcoal); margin-bottom: 3rem;
+}
+.section-title em { font-style: italic; color: var(--deep-rose); }
+.categories-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.4rem; max-width: 1100px; margin: 0 auto;
+}
+.cat-card {
+  position: relative; overflow: hidden; border-radius: 1.2rem;
+  cursor: pointer; aspect-ratio: 3/4;
+  background: var(--blush); transition: transform 0.35s;
+}
+.cat-card:hover { transform: translateY(-6px); }
+.cat-card:hover .cat-overlay { opacity: 1; }
+.cat-bg {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; font-size: 5rem;
+}
+.cat-overlay {
+  position: absolute; inset: 0; background: rgba(180, 60, 90, 0.72);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.3s;
+}
+.cat-overlay span {
+  color: white; font-size: 0.78rem; letter-spacing: 0.15em;
+  text-transform: uppercase; border: 1px solid rgba(255,255,255,0.6);
+  padding: 0.5rem 1.2rem; border-radius: 2rem;
+}
+.cat-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.2rem; }
+.cat-name {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+  color: var(--charcoal); font-weight: 400;
+}
+.cat-count { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; }
+
+/* ── PRODUCTS ── */
+#products { padding: 4rem 5% 6rem; }
+.filter-bar {
+  display: flex; gap: 0.7rem; justify-content: center;
+  flex-wrap: wrap; margin-bottom: 3rem;
+}
+.filter-btn {
+  padding: 0.45rem 1.3rem; border-radius: 2rem;
+  border: 1px solid var(--rose); background: transparent;
+  font-family: 'Jost', sans-serif; font-size: 0.78rem;
+  letter-spacing: 0.08em; color: var(--muted); cursor: pointer;
+  transition: all 0.25s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--deep-rose); border-color: var(--deep-rose); color: white;
+}
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem; max-width: 1200px; margin: 0 auto;
+}
+.product-card {
+  background: white; border-radius: 1.4rem;
+  overflow: hidden; box-shadow: 0 4px 20px var(--shadow);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.product-card:hover { box-shadow: 0 12px 40px var(--shadow); transform: translateY(-4px); }
+.product-img {
+  aspect-ratio: 1; background: var(--blush);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem; position: relative; overflow: hidden;
+}
+.badge {
+  position: absolute; top: 0.8rem; left: 0.8rem;
+  background: var(--deep-rose); color: white;
+  font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.25rem 0.7rem; border-radius: 2rem;
+}
+.wishlist-btn {
+  position: absolute; top: 0.8rem; right: 0.8rem;
+  background: white; border: none; cursor: pointer;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); font-size: 0.9rem;
+  transition: transform 0.2s;
+}
+.wishlist-btn:hover { transform: scale(1.15); }
+.product-info { padding: 1.2rem 1.4rem 1.4rem; }
+.product-cat { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+.product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; margin-bottom: 0.6rem; }
+.product-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+.price { font-size: 1.1rem; font-weight: 500; color: var(--deep-rose); }
+.price .original { font-size: 0.82rem; color: #bbb; text-decoration: line-through; margin-left: 0.4rem; font-weight: 300; }
+.add-cart {
+  background: var(--charcoal); color: white;
+  border: none; cursor: pointer; padding: 0.55rem 1.1rem;
+  border-radius: 2rem; font-family: 'Jost', sans-serif;
+  font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: background 0.3s, transform 0.15s;
+}
+.add-cart:hover { background: var(--deep-rose); transform: scale(1.03); }
+.add-cart.added { background: var(--rose); }
+
+/* ── CART DRAWER ── */
+.cart-overlay {
+  position: fixed; inset: 0; background: rgba(42,32,32,0.4);
+  z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+.cart-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 400px; max-width: 95vw;
+  background: var(--cream); z-index: 201; padding: 2rem 1.6rem;
+  transform: translateX(100%); transition: transform 0.4s cubic-bezier(.4,0,.2,1);
+  overflow-y: auto; display: flex; flex-direction: column;
+}
+.cart-drawer.open { transform: translateX(0); }
+.cart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+.cart-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; }
+.close-cart { background: none; border: none; cursor: pointer; font-size: 1.4rem; color: var(--muted); transition: color 0.2s; }
+.close-cart:hover { color: var(--deep-rose); }
+.cart-items { flex: 1; }
+.cart-empty { text-align: center; padding: 3rem 0; color: var(--muted); font-size: 0.9rem; }
+.cart-item { display: flex; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--blush); }
+.cart-item-img { width: 60px; height: 60px; background: var(--blush); border-radius: 0.8rem; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+.cart-item-price { font-size: 0.82rem; color: var(--deep-rose); margin-top: 0.2rem; }
+.qty-ctrl { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; }
+.qty-btn { background: var(--blush); border: none; cursor: pointer; width: 22px; height: 22px; border-radius: 50%; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+.qty-btn:hover { background: var(--rose); }
+.qty-num { font-size: 0.82rem; min-width: 1rem; text-align: center; }
+.remove-item { background: none; border: none; cursor: pointer; color: #ccc; font-size: 1rem; transition: color 0.2s; }
+.remove-item:hover { color: var(--deep-rose); }
+.cart-footer { padding-top: 1.5rem; }
+.cart-total { display: flex; justify-content: space-between; font-size: 1rem; margin-bottom: 1.2rem; }
+.cart-total span:last-child { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--deep-rose); }
+.checkout-btn { width: 100%; background: var(--deep-rose); color: white; border: none; cursor: pointer; padding: 1rem; border-radius: 3rem; font-family: 'Jost', sans-serif; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; transition: background 0.3s; }
+.checkout-btn:hover { background: var(--mauve); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(4rem);
+  background: var(--charcoal); color: white; padding: 0.75rem 1.6rem;
+  border-radius: 3rem; font-size: 0.8rem; letter-spacing: 0.08em;
+  z-index: 300; opacity: 0; transition: all 0.4s;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--charcoal); color: rgba(255,255,255,0.7);
+  padding: 3rem 5% 2rem; text-align: center;
+}
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--rose); margin-bottom: 0.5rem; }
+.footer-tagline { font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem; }
+.footer-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; transition: color 0.2s; }
+.footer-links a:hover { color: var(--rose); }
+.footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.3); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* ── MOBILE NAV ── */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .nav-links {
+    display: none; position: fixed; top: 64px; left: 0; right: 0;
+    background: var(--cream); flex-direction: column; padding: 1.5rem 5%;
+    gap: 1.2rem; border-bottom: 1px solid var(--blush);
+  }
+  .nav-links.open { display: flex; }
+  .hero-float { display: none; }
+  .hero-btn-group { display: flex; flex-direction: column; gap: 0.8rem; }
+  .btn-outline { margin-left: 0; }
+  .float-card { display: none; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <a href="#home" class="logo">House of <span>Muse</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#products">Shop</a></li>
+  </ul>
+  <div style="display:flex;gap:0.8rem;align-items:center;">
+    <button class="cart-btn" onclick="openCart()">
+      🛍 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- CART OVERLAY -->
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART DRAWER -->
+
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2 class="cart-title">Your Bag</h2>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty">Your bag is empty.<br>Discover something beautiful ✨</p>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">$0.00</span>
+    </div>
+    <button class="checkout-btn">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+
+<div class="toast" id="toast"></div>
+
+<!-- HERO -->
+
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-tag">✦ New Arrivals 2025</span>
+    <h1>Where Style<br>Meets <em>Muse</em></h1>
+    <p class="hero-sub">Curated collections that whisper elegance. Discover pieces crafted for the woman who moves through the world with intention.</p>
+    <div class="hero-btn-group" style="display:flex;flex-wrap:wrap;gap:0.8rem;">
+      <a href="#products" class="btn-primary">Shop Now</a>
+      <a href="#categories" class="btn-outline">Browse Collections</a>
+    </div>
+  </div>
+  <div class="hero-float">
+    <div class="float-card">
+      <div class="num">200+</div>
+      <p>Curated Products</p>
+    </div>
+    <div class="float-card">
+      <div class="num">★ 4.9</div>
+      <p>Customer Rating</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section id="categories">
+  <p class="section-label">Our World</p>
+  <h2 class="section-title">Shop by <em>Collection</em></h2>
+  <div class="categories-grid">
+    <div class="cat-card" onclick="filterProducts('Skincare')">
+      <div class="cat-bg">🌹</div>
+      <div class="cat-overlay"><span>Explore</span></div>
+      <div class="cat-info">
+        <div class="cat-name">Skincare</div>
+        <div class="cat-count">12 products</div>
+      </div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('Fragrance')">
+      <div class="cat-bg">🕯️</div>
+      <div class="cat-overlay"><span>Explore</span></div>
+      <div class="cat-info">
+        <div class="cat-name">Fragrance</div>
+        <div class="cat-count">8 products</div>
+      </div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('Accessories')">
+      <div class="cat-bg">💍</div>
+      <div class="cat-overlay"><span>Explore</span></div>
+      <div class="cat-info">
+        <div class="cat-name">Accessories</div>
+        <div class="cat-count">15 products</div>
+      </div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('Body Care')">
+      <div class="cat-bg">🛁</div>
+      <div class="cat-overlay"><span>Explore</span></div>
+      <div class="cat-info">
+        <div class="cat-name">Body Care</div>
+        <div class="cat-count">10 products</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="products">
+  <p class="section-label">Handpicked for You</p>
+  <h2 class="section-title" style="text-align:center;">Our <em>Favourites</em></h2>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('All', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('Skincare', this)">Skincare</button>
+    <button class="filter-btn" onclick="filterProducts('Fragrance', this)">Fragrance</button>
+    <button class="filter-btn" onclick="filterProducts('Accessories', this)">Accessories</button>
+    <button class="filter-btn" onclick="filterProducts('Body Care', this)">Body Care</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-logo">House of Muse</div>
+  <div class="footer-tagline">Curated with love · Made for you</div>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Privacy</a>
+    <a href="#">Shipping</a>
+    <a href="#">Returns</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 House of Muse. All rights reserved.</div>
+</footer>
+
+<script>
+  const products = [
+    { id:1, name:"Rose Velvet Serum", cat:"Skincare", price:58, emoji:"🌸", badge:"Bestseller" },
+    { id:2, name:"Petal Glow Moisturiser", cat:"Skincare", price:42, emoji:"🌺", badge:null },
+    { id:3, name:"Maison Muse Eau de Parfum", cat:"Fragrance", price:120, original:140, emoji:"🕯️", badge:"New" },
+    { id:4, name:"Blushed Rose Diffuser", cat:"Fragrance", price:68, emoji:"🌿", badge:null },
+    { id:5, name:"Gold Bloom Ring", cat:"Accessories", price:88, emoji:"💍", badge:"New" },
+    { id:6, name:"Silk Hair Scrunchie Set", cat:"Accessories", price:24, emoji:"🎀", badge:null },
+    { id:7, name:"Pearlescent Body Lotion", cat:"Body Care", price:36, emoji:"🛁", badge:null },
+    { id:8, name:"Milk & Honey Bath Salts", cat:"Body Care", price:29, emoji:"🫧", badge:"Bestseller" },
+    { id:9, name:"Luminous Eye Cream", cat:"Skincare", price:65, original:75, emoji:"✨", badge:"Sale" },
+    { id:10, name:"Blush Velvet Lip Oil", cat:"Skincare", price:22, emoji:"💄", badge:"New" },
+    { id:11, name:"Oud & Amber Candle", cat:"Fragrance", price:54, emoji:"🕯️", badge:null },
+    { id:12, name:"Pearl Charm Bracelet", cat:"Accessories", price:72, emoji:"📿", badge:null },
+  ];
+
+  let cart = [];
+  let currentFilter = 'All';
+
+  function renderProducts(filter='All') {
+    const grid = document.getElementById('productsGrid');
+    const filtered = filter === 'All' ? products : products.filter(p => p.cat === filter);
+    grid.innerHTML = filtered.map(p => `
+      <div class="product-card" id="card-${p.id}" style="animation:fadeUp 0.5s ease both">
+        <div class="product-img">
+          ${p.emoji}
+          ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+          <button class="wishlist-btn" onclick="toggleWish(this)" aria-label="Wishlist">🤍</button>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">${p.cat}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-footer">
+            <div class="price">
+              $${p.price}
+              ${p.original ? `<span class="original">$${p.original}</span>` : ''}
+            </div>
+            <button class="add-cart" id="btn-${p.id}" onclick="addToCart(${p.id})">Add</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterProducts(cat, el) {
+    currentFilter = cat;
+    renderProducts(cat);
+    if (el) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+    if (cat !== 'All') document.getElementById('products').scrollIntoView({ behavior:'smooth' });
+  }
+
+  function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    const existing = cart.find(c => c.id === id);
+    if (existing) { existing.qty++; }
+    else { cart.push({ ...product, qty: 1 }); }
+    updateCartUI();
+    const btn = document.getElementById(`btn-${id}`);
+    if (btn) { btn.textContent = 'Added ✓'; btn.classList.add('added'); setTimeout(() => { btn.textContent='Add'; btn.classList.remove('added'); }, 1500); }
+    showToast(`"${product.name}" added to bag`);
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(c => c.id !== id);
+    updateCartUI();
+    renderCart();
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(c => c.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) { removeFromCart(id); return; }
+    updateCartUI(); renderCart();
+  }
+
+  function updateCartUI() {
+    const total = cart.reduce((s, c) => s + c.qty, 0);
+    document.getElementById('cartCount').textContent = total;
+    renderCart();
+  }
+
+  function renderCart() {
+    const el = document.getElementById('cartItems');
+    const footer = document.getElementById('cartFooter');
+    if (!cart.length) {
+      el.innerHTML = `<p class="cart-empty">Your bag is empty.<br>Discover something beautiful ✨</p>`;
+      footer.style.display = 'none'; return;
+    }
+    footer.style.display = 'block';
+    const totalPrice = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    el.innerHTML = cart.map(c => `
+      <div class="cart-item">
+        <div class="cart-item-img">${c.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${c.name}</div>
+          <div class="cart-item-price">$${(c.price * c.qty).toFixed(2)}</div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty(${c.id},-1)">−</button>
+            <span class="qty-num">${c.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${c.id},1)">+</button>
+          </div>
+        </div>
+        <button class="remove-item" onclick="removeFromCart(${c.id})">✕</button>
+      </div>
+    `).join('');
+    document.getElementById('cartTotal').textContent = `$${totalPrice.toFixed(2)}`;
+  }
+
+  function openCart() {
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function toggleWish(btn) {
+    btn.textContent = btn.textContent === '🤍' ? '🩷' : '🤍';
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // Init
+  renderProducts();
+</script>
+
+</body>
+</html>
